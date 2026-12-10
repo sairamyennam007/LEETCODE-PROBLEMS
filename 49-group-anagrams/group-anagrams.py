@@ -4,10 +4,13 @@ class Solution(object):
         :type strs: List[str]
         :rtype: List[List[str]]
         """
-        d=defaultdict(list)
+        d={}
         for n in strs:
-            ki="".join(sorted(n))
-            d[ki].append(n)
+            key="".join(sorted(n))
+            if key not in d:
+               d[key]=[]
+            d[key].append(n)
         return d.values()
+           
         
          
